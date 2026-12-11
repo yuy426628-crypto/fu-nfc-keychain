@@ -63,7 +63,7 @@ def load_engine(path, messages):
 
 def netlist(chip_pf, stray_pf, tune_pf=C_TUNE_PF):
     lines = [
-        "Fu NFC keychain - unloaded two-terminal RF model",
+        "* Fu NFC keychain - unloaded two-terminal RF model",
         "* 1 mA small-signal current flows from ground to the antenna port.",
         "Itest 0 rf DC 0 AC 1m",
         f"Rcoil rf winding {R_COIL:g}",
