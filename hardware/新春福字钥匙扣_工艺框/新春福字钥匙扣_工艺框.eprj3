@@ -1,0 +1,96 @@
+{
+  "name": "新春福字钥匙扣_工艺框",
+  "owner_uuid": "f2ddada750804a5c9eea7e1c18819f81",
+  "creator_uuid": "f2ddada750804a5c9eea7e1c18819f81",
+  "created_at": "2026-12-11 15:31:54",
+  "updated_at": "2026-12-11 15:31:54",
+  "modifier_uuid": "f2ddada750804a5c9eea7e1c18819f81",
+  "content": "80 × 80 mm 一拼一邮票孔工艺框；60 × 60 mm 新春福字 NFC 钥匙扣，10 件双面 SMT。",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "e06815e7f618bc16",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "aad58c73fe3c6781": {
+        "uuid": "aad58c73fe3c6781",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "26900e80cf8d6f78": {
+        "uuid": "26900e80cf8d6f78",
+        "name": "Schematic1",
+        "board": "aad58c73fe3c6781",
+        "source": "",
+        "version": "1796975964350",
+        "updateTime": 1796975964350
+      }
+    },
+    "sheets": {
+      "e06815e7f618bc16": {
+        "uuid": "e06815e7f618bc16",
+        "title": "P1",
+        "schematic_uuid": "26900e80cf8d6f78",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796974317859",
+        "updateTime": 1796974317859
+      }
+    },
+    "pcbs": {
+      "6767473d721b7a22": {
+        "uuid": "6767473d721b7a22",
+        "title": "PCB1",
+        "board": "aad58c73fe3c6781",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796979387479",
+        "updateTime": 1796979387479
+      }
+    },
+    "panels": {
+      "d9c2ed2df355a767": {
+        "uuid": "d9c2ed2df355a767",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "f2ddada750804a5c9eea7e1c18819f81"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "e06815e7f618bc16",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

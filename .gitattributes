@@ -1,0 +1,8 @@
+*.eprj3 -text
+*.esch2 -text
+*.ecfg -text
+*.epcb2 -text
+*.epan2 -text
+*.csv -text
+*.zip binary
+*.png binary
