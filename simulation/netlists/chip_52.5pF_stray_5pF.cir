@@ -1,8 +1,8 @@
-* Fu NFC keychain - unloaded two-terminal RF model
+* Fu NFC keychain V6 - unloaded two-terminal RF model
 * 1 mA small-signal current flows from ground to the antenna port.
 Itest 0 rf DC 0 AC 1m
-Rcoil rf winding 0.887
-Lcoil winding 0 2.0875u
+Rcoil rf winding 0.907092073
+Lcoil winding 0 2.10696508u
 Cchip rf 0 52.5p
 C1 rf 0 8.2p
 Cstray rf 0 5p

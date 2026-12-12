@@ -11,8 +11,10 @@ from pathlib import Path
 
 EXPECTED_SHA256 = "5c846c55d043a9cda783ef9d4cdb8cfca449276a4eb4946f3c3c9c1a07de821e"
 ROOT = Path(__file__).resolve().parent
-L_COIL = 2.0875e-6
-R_COIL = 0.887
+# As-routed V6 chip port from extract_coil.cjs (see geometry.txt).
+# Free-space inductance at 0.375 mm integration spacing and DC series R.
+L_COIL = 2.10696508e-6
+R_COIL = 0.907092073
 C_TUNE_PF = 8.2
 RF_HZ = 13_560_000
 
@@ -63,11 +65,11 @@ def load_engine(path, messages):
 
 def netlist(chip_pf, stray_pf, tune_pf=C_TUNE_PF):
     lines = [
-        "* Fu NFC keychain - unloaded two-terminal RF model",
+        "* Fu NFC keychain V6 - unloaded two-terminal RF model",
         "* 1 mA small-signal current flows from ground to the antenna port.",
         "Itest 0 rf DC 0 AC 1m",
-        f"Rcoil rf winding {R_COIL:g}",
-        f"Lcoil winding 0 {L_COIL * 1e6:g}u",
+        f"Rcoil rf winding {R_COIL:.9g}",
+        f"Lcoil winding 0 {L_COIL * 1e6:.9g}u",
         f"Cchip rf 0 {chip_pf:g}p",
         f"C1 rf 0 {tune_pf:g}p",
     ]
@@ -133,8 +135,8 @@ def run(dll_path):
         sweep.writerow(["chip_pF", "stray_pF", *columns])
         base.writerow(columns)
         summary.writerow(summary_columns)
-        for chip in (47.5, 50, 52.5):
-            for stray in (0, 2, 5, 8):
+        for chip in (50, 47.5, 52.5):
+            for stray in (2, 5, 8):
                 lines = netlist(chip, stray)
                 filename = f"chip_{chip:g}pF_stray_{stray:g}pF.cir"
                 (case_dir / filename).write_text("\n".join(lines) + "\n", encoding="ascii")
@@ -149,12 +151,13 @@ def run(dll_path):
     with (ROOT / "tuning.csv").open("w", newline="", encoding="ascii") as f:
         writer = csv.writer(f)
         writer.writerow(summary_columns)
-        for tune in (8.2, 10, 12, 15):
-            lines = netlist(50, 2, tune)
-            points = impedance_sweep(dll, lines)
-            writer.writerow(check_and_summarize(points, 50, 2, tune))
+        for stray in (2, 5, 8):
+            for tune in (6.8, 8.2, 10, 12):
+                lines = netlist(50, stray, tune)
+                points = impedance_sweep(dll, lines)
+                writer.writerow(check_and_summarize(points, 50, stray, tune))
     (ROOT / "engine.log").write_text("\n".join(messages) + "\n", encoding="utf-8")
-    print("Completed 12 tolerance cases and 4 C1 comparisons, 8001 verified points per run.")
+    print("Completed 9 tolerance cases and 12 C1 comparisons, 8001 verified points per run.")
 
 
 if __name__ == "__main__":

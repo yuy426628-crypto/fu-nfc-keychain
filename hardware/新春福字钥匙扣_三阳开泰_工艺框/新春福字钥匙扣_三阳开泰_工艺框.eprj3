@@ -1,11 +1,11 @@
 {
-  "name": "新春福字钥匙扣_工艺框",
-  "owner_uuid": "f2ddada750804a5c9eea7e1c18819f81",
-  "creator_uuid": "f2ddada750804a5c9eea7e1c18819f81",
+  "name": "新春福字钥匙扣_三阳开泰_工艺框",
+  "owner_uuid": "5fb5c721415d5e9a80e741d002263032",
+  "creator_uuid": "5fb5c721415d5e9a80e741d002263032",
   "created_at": "2026-12-11 15:31:54",
-  "updated_at": "2026-12-11 15:31:54",
-  "modifier_uuid": "f2ddada750804a5c9eea7e1c18819f81",
-  "content": "80 × 80 mm 一拼一邮票孔工艺框；60 × 60 mm 新春福字 NFC 钥匙扣，10 件双面 SMT。",
+  "updated_at": "2026-12-12 11:59:28",
+  "modifier_uuid": "5fb5c721415d5e9a80e741d002263032",
+  "content": "80 × 80 mm 一拼一可拆工艺框，菱形单板尖到尖 60 mm，U1 与 C1 均在背面。 七款小福，圆章阴文，沿用藏芯结构。 正面右下 Y 回纹，背盖外侧另印英文 YANG 字标。 羊年款，双羊迎福，挂孔下方为卷角羊首。",
   "archive": false,
   "cbb_project": 0,
   "thumb": "",
@@ -42,8 +42,8 @@
         "schematic_uuid": "26900e80cf8d6f78",
         "zIndex": 1,
         "source": "",
-        "version": "1796974317859",
-        "updateTime": 1796974317859
+        "version": "1797047968183",
+        "updateTime": 1797047968183
       }
     },
     "pcbs": {
@@ -53,8 +53,8 @@
         "board": "aad58c73fe3c6781",
         "parent_uuid": "",
         "source": "",
-        "version": "1796979387479",
-        "updateTime": 1796979387479
+        "version": "1797047968183",
+        "updateTime": 1797047968183
       }
     },
     "panels": {
@@ -66,7 +66,7 @@
     },
     "blockSymbols": {},
     "owner": {
-      "uuid": "f2ddada750804a5c9eea7e1c18819f81"
+      "uuid": "5fb5c721415d5e9a80e741d002263032"
     },
     "simSchematics": {},
     "simulations": {}

@@ -1,65 +1,31 @@
-# 福字 NFC 天线端口交流扫频
+# 三阳开泰 · NFC 天线扫频
 
-在 Windows x64 电脑上，通过共享库接口运行嘉立创 EDA 专业版官方仿真引擎仓库随附的 NGspice 42。基准模型的端口阻抗幅值在 **14.197 MHz** 达到峰值，约为 **39.09 kΩ**。在 **13.56 MHz** 载波处，阻抗幅值约为 **2.024 kΩ**。这些数值来自线性等效电路，样板的谐振和装圈后的读写表现仍待实测。[嘉立创 EDA 仿真引擎](https://github.com/easyeda/easyeda-simulation-engine) · [NGspice 共享库接口](https://ngspice.sourceforge.io/shared.html)
+参数取自 [V6 单板的实际布线](../hardware/新春福字钥匙扣_三阳开泰/pcb/PCB1.epcb2)。五匝线圈长约 680.58 mm。计入引线、跨线和两个过孔，芯片两端之间的铜路径长约 721.74 mm。根据单板布线估算，端口等效电感约 **2.107 µH**，直流串联电阻约 **0.907 Ω**。
 
-![芯片输入电容为 50 pF 时的四条端口阻抗曲线。寄生电容从 0 增至 8 pF，峰值向低频移动。](resonance.png)
+本次用嘉立创 EDA 的 NGspice 42 共享库独立运行等效电路。芯片输入电容取 50 pF，调谐电容 C1 取 8.2 pF。板上总寄生电容需实测，先比较三组假定值。
 
-## 模型与边界
+| 寄生电容 | 阻抗峰值频率 | 13.56 MHz 时的阻抗幅值 |
+| ---: | ---: | ---: |
+| 2 pF | 14.132 MHz | 2.261 kΩ |
+| 5 pF | 13.792 MHz | 5.320 kΩ |
+| 8 pF | 13.476 MHz | 13.292 kΩ |
 
-根据 PCB 的铜线几何尺寸估算，底层五匝线圈长约 **680.58 mm**，计入引线与过孔后总路径长约 **709.83 mm**。模型用 2.0875 µH 电感串联 0.887 Ω 电阻表示线圈，将这条支路与芯片输入电容、C1 及板上寄生电容并联在天线端口。交流电流源注入 1 mA，用端口复电压除以注入电流得到复阻抗。这一激励用于归一化阻抗，实际手机产生的磁场和芯片端电压需要单独测量。[单板 PCB 源文件](../hardware/新春福字钥匙扣/pcb/PCB1.epcb2)
+![不同寄生电容下的阻抗幅值曲线](resonance.png)
 
-| 参数 | 基准值 | 取值依据 |
-| --- | ---: | --- |
-| 线圈电感 | 2.0875 µH | 本次扫频采用的线圈估算值，待实测 |
-| 线圈串联电阻 | 0.887 Ω | 本次采用的常数，频率相关铜损、附近金属和介质损耗尚待实测 |
-| 芯片输入电容 | 50 pF | ST 数据表表 30，范围 47.5–52.5 pF，条件为 13.56 MHz、上电复位阈值、室温、晶圆 |
-| 调谐电容 C1 | 8.2 pF | 当前首样 BOM 的标称值，在公差扫描中固定 |
-| 板上寄生电容 | 2 pF | 基准假设，另算 0、5、8 pF |
+**首样建议**　C1 先装 8.2 pF。先临时固定背盖和挂环，测量谐振并用手机验证实际读写，再封盖。若需下移谐振频率，增大 C1。若需上移，减小 C1。可对照 [C1 调谐比较](tuning.csv) 选择下一档试装值。
 
-ST 的产品介绍给出的推荐调谐范围为 13.6–14 MHz。模型用电容表示芯片的输入，未建模整流、随工作点变化的电阻负载、读卡器互感、钥匙圈涡流损耗、调制或 NDEF 协议。端口的高阻抗峰值与相位适合模型之间的比较。能否启动、可读距离和 NDEF 读写须用实物验证。[ST 数据表，第 26 页](https://www.st.com/resource/en/datasheet/st25tn01k.pdf#page=26) · [ST 产品介绍，第 15 页](https://www.st.com/resource/en/product_presentation/st25tn512_st25tn01k_product_presentation.pdf#page=15)
+## 如何理解结果
 
-## 扫频与调谐比较
+- 线圈支路用电感和电阻串联表示，另将芯片电容、C1 和寄生电容并联到端口。交流电流源为 1 mA，端口复电压除以电流得到复阻抗。
+- 铜厚假设为 35 µm，过孔铜厚为 20 µm，板厚为 1.6 mm。电感来自布线中心线积分，电阻为 20 °C 的直流近似值。单独线圈的分布电容估算没有计入背盖、焊盘、引线或金属环。三种寄生值分别代表整个端口的寄生，已包含线圈贡献。
+- 每组从 10 到 18 MHz 扫描 8001 点，步进 1 kHz。固定 C1 后，将芯片电容分别设为 47.5、50、52.5 pF，各与三种寄生值组合，阻抗峰值频率范围为 13.229–14.435 MHz。
+- 模型没有模拟芯片整流、频率相关交流损耗、近旁金属、手机耦合和通信协议。上述峰值仅供调谐参考，无法据此判定读写距离或启动性能。
 
-采用线性频率网格，10–18 MHz，每 1 kHz 一点，共 8001 点。结果中的峰值指该网格上端口阻抗幅值最大的频点。固定 C1 为 8.2 pF，取芯片电容 47.5、50、52.5 pF 与寄生电容 0、2、5、8 pF 的 12 种组合，得到 13.290–14.760 MHz 的峰值范围。
+## 复核
 
-另固定芯片输入电容为 50 pF、板上寄生电容为 2 pF，在同一引擎比较四种 C1。10 pF 和 12 pF 在这组假设下落入 ST 给出的调谐范围，可供首样比较。首样 BOM 采用 8.2 pF，最终选值取决于装圈后的测量。
+以下命令在仓库的 `simulation` 目录执行。
 
-| C1 (pF) | 8.2 | 10 | 12 | 15 |
-| --- | ---: | ---: | ---: | ---: |
-| 阻抗幅值峰值频率 (MHz) | 14.197 | 13.990 | 13.769 | 13.458 |
-
-## 文件
-
-| 文件 | 内容 |
-| --- | --- |
-| [baseline.cir](baseline.cir) | 基准模型的 SPICE 网表，可独立运行 |
-| [netlists](netlists/) | 12 组芯片公差与寄生电容组合的独立网表 |
-| [baseline.csv](baseline.csv) | 基准模型每个频点的复阻抗、幅值和相位 |
-| [sweep.csv](sweep.csv) | 12 组组合的全部 96012 条频点记录 |
-| [summary.csv](summary.csv) | 每组峰值频率、峰值阻抗，以及 13.56 MHz 的幅值与相位 |
-| [tuning.csv](tuning.csv) | 四种 C1 的比较，其中 8.2 pF 为重复基准 |
-| [run_simulation.py](run_simulation.py) 和 [engine.log](engine.log) | 仿真驱动与实际引擎运行日志 |
-
-## 在嘉立创 EDA 专业版查看基准模型
-
-在工程树中新建仿真原理图，选择 NGspice 引擎。通过「高级 → NGspice电路仿真 → 打开仿真…」导入 [baseline.cir](baseline.cir)，运行后查看节点 `rf` 的电压幅值与相位。网表首行用 `* ` 标记标题，供插件识别为注释。激励为 1 mA，电压幅值以 V 计时，其数值等于端口阻抗幅值以 kΩ 计的数值。
-
-嘉立创 EDA 专业版 v4.1.100 搭配官方 NGspice 插件 v1.11.2，已运行 10–18 MHz、8001 点的基准扫频。在界面游标显示 **14.1970 MHz** 处，`v(rf)` 的幅值为 **31.8416 dB**，与共享库在该频点的结果一致。界面显示相位 **+0.556911°**，共享库输出 **+0.395182°**，相差约 **0.162°**。[共享库逐频点数据](baseline.csv)
-
-## 用脚本复现全部数据
-
-在 Windows x64 使用 64 位 Python 3，除标准库外无需 Python 依赖。DLL 单独从嘉立创官方仓库取得。引擎自报 `ngspice-42 shared library`，编译时间为 2023-12-27 20:14:35。此次运行所用文件与嘉立创仓库列出的 Git blob 核对一致。[官方仿真引擎目录](https://github.com/easyeda/easyeda-simulation-engine/tree/main/config) · [本次使用的 Git 对象](https://api.github.com/repos/easyeda/easyeda-simulation-engine/git/blobs/a822ec630d0294e350b33e2f905de96632895951)
-
-从本说明所在目录执行下列 PowerShell 命令。脚本会核对 DLL 的 SHA-256，并逐点对照解析式 `Z = 1 / (1/(R+jωL) + jωC总)`，要求复阻抗相对误差低于 0.0002%。日志中会有找不到可选启动脚本 `spinit` 的提示，本电路只使用内置的独立源与无源 RLC 元件。
-
-```powershell
-$engineFile = Join-Path $env:TEMP 'fu-ngspice42.dll'
-$blobUri = 'https://api.github.com/repos/easyeda/easyeda-simulation-engine/git/blobs/a822ec630d0294e350b33e2f905de96632895951'
-$blob = Invoke-RestMethod -Uri $blobUri
-[IO.File]::WriteAllBytes($engineFile, [Convert]::FromBase64String($blob.content))
-$expected = '5C846C55D043A9CDA783EF9D4CDB8CFCA449276A4EB4946F3C3C9C1A07DE821E'
-if ((Get-FileHash -LiteralPath $engineFile).Hash -ne $expected) {
-    throw 'Engine SHA-256 mismatch'
-}
-py -3 .\run_simulation.py --dll $engineFile
-```
+1. [geometry.txt](geometry.txt) 记录单板哈希、布线提取值与积分收敛检查。用 Node.js 运行 `node extract_coil.cjs --cap`，将输出与记录比对。脚本默认读取仓库中的单板，也可以在 `--cap` 前传入自己的 PCB 文件路径。若修改过布线，需同步调整 [run_simulation.py](run_simulation.py) 的 `L_COIL` 和 `R_COIL`。
+2. [baseline.cir](baseline.cir) 对应 50 pF 芯片与 2 pF 寄生，[netlists](netlists/) 包含全部九组独立网表。对应结果在 [baseline.csv](baseline.csv)、[summary.csv](summary.csv) 和 [sweep.csv](sweep.csv)。
+3. 在 Windows x64 上，使用 64 位 Python 3 运行 `python run_simulation.py --dll "ngspice.dll 的实际路径"`。引擎来源为[嘉立创仿真引擎仓库](https://github.com/easyeda/easyeda-simulation-engine/tree/main/config)，脚本会核对 DLL 的 SHA-256。每一点都与解析式 `Z = 1 / (1/(R+jωL) + jωC总)` 核对。此次 [引擎日志](engine.log) 提示找不到可选启动文件 spinit，所有 21 次扫频均通过逐点检查。
+4. 可选运行 `python plot_results.py` 从 CSV 重画曲线。绘图使用 Pillow 和微软雅黑字体。

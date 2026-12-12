@@ -1,0 +1,19 @@
+PCB1.epcb2 SHA-256 D68B454A3392AACB90DE648AF599CBA08BBF1F620BBD355CEF772F9D005E3B0C
+spiral 206 edges; signed end-to-end turns -4.967150557286079 { mm: 680.5771090069054, R: 0.8380821766155797 }
+U1 port series 218 edges; via count 2 { mm: 721.7404137805786, R: 0.9070920730068304 }
+partial spiral L (uH) 2.063804041876284
+closed chip-port L, quadrature interval mm 1.5 2.1069735402710337
+closed chip-port L, quadrature interval mm 0.75 2.1069654593803286
+closed chip-port L, quadrature interval mm 0.375 2.106965081157737
+closed chip-port L, GMD scaled by 0.8 2.1398584652208132
+closed chip-port L, GMD scaled by 1.2 2.079827287075124
+total C for 13.56 MHz (pF) 65.38279292373784
+stray pF, total pF, LC f MHz 0 58.2 14.372421037412941
+stray pF, total pF, LC f MHz 2 60.2 14.131659934605896
+stray pF, total pF, LC f MHz 5 63.2 13.7921789849954
+stray pF, total pF, LC f MHz 8 66.2 13.476044266685857
+mesh mm, dielectric constant, winding-only distributed C estimate (pF) 2 4.2 1.6693688723717204
+mesh mm, dielectric constant, winding-only distributed C estimate (pF) 1.2 4.2 1.6773001446581866
+mesh mm, dielectric constant, winding-only distributed C estimate (pF) 0.85 4.2 1.6810127747258088
+mesh mm, dielectric constant, winding-only distributed C estimate (pF) 0.85 3.8 1.5675016593986455
+mesh mm, dielectric constant, winding-only distributed C estimate (pF) 0.85 4.6 1.7937859421409859

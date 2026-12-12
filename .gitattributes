@@ -1,8 +1,18 @@
-*.eprj3 -text
-*.esch2 -text
-*.ecfg -text
-*.epcb2 -text
-*.epan2 -text
-*.csv -text
+*.eprj3 -text whitespace=cr-at-eol
+*.esch2 -text whitespace=cr-at-eol
+*.ecfg -text whitespace=cr-at-eol
+*.epcb2 -text whitespace=cr-at-eol
+*.epan2 -text whitespace=cr-at-eol
+*.csv -text whitespace=cr-at-eol
 *.zip binary
 *.png binary
+*.svg -text whitespace=cr-at-eol
+*.step -text -diff linguist-generated
+*.dxf -text whitespace=cr-at-eol linguist-generated
+simulation/sweep.csv -diff linguist-generated
+simulation/baseline.csv -diff linguist-generated
+simulation/engine.log -text whitespace=cr-at-eol linguist-generated
+*.cir text eol=lf
+*.py text eol=lf
+*.cjs text eol=lf
+*.md text eol=lf
