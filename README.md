@@ -2,9 +2,17 @@
 
 一枚 60 × 60 mm 的无源 NFC 钥匙扣。红底金色的大福两侧各有一只剪纸羊，挂孔下的卷角羊首凑成「三阳开泰」。翻到背面，酒红色背盖上印着 **YANG**，盖内的凹槽容纳 NFC 芯片和调谐电容。
 
-![V6 羊年款正反面、卷角羊首和两侧剪纸羊的细节](images/三阳开泰正反面.png)
+![三阳开泰 V6 成品 3D 渲染，左侧为红金福字正面，右侧为酒红色 YANG 背盖](3d/三阳开泰_正反面.png)
 
 [下载完整工程](https://github.com/yuy426628-crypto/fu-nfc-keychain/archive/refs/heads/main.zip) · [装配与首样检查](ASSEMBLY.md) · [天线仿真](simulation/README.md) · [早期正面贴芯版](https://github.com/yuy426628-crypto/fu-nfc-keychain/tree/37365398727e668e2d99f9b9421e51e28236421f)
+
+## 查看 3D 成品
+
+**[下载完整 3D 包（约 12 MB）](https://github.com/yuy426628-crypto/fu-nfc-keychain/raw/refs/heads/main/3d/三阳开泰_V6_3D成品.zip)**　解压后用 Chrome 或 Edge 打开 `三阳开泰_3D实物预览.html`，可以离线旋转、缩放、翻面。选「拆解」后点击「芯片特写」，可查看背盖下的 NFC 芯片和调谐电容。
+
+[高清斜视图](3d/三阳开泰_斜视.png) · [正面图案细节](images/三阳开泰正反面.png) · [全彩装配 GLB](https://github.com/yuy426628-crypto/fu-nfc-keychain/raw/refs/heads/main/3d/三阳开泰_全彩装配.glb) · [嘉立创单板 STEP](https://github.com/yuy426628-crypto/fu-nfc-keychain/raw/refs/heads/main/3d/嘉立创导出_单板.step) · [全部 3D 文件](3d/)
+
+全彩装配包含 PCB、元件、胶膜、背盖和银色双环。嘉立创导出的 STEP 仅用于核对单板。元件和双环按封装及试配尺寸建模，颜色按设计稿渲染，实际色泽和反光以打样为准。详见[预览说明](3d/预览说明.txt)。
 
 ## 打开 V6 工程
 

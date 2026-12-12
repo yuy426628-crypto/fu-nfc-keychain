@@ -6,6 +6,9 @@
 *.csv -text whitespace=cr-at-eol
 *.zip binary
 *.png binary
+*.glb binary
+3d/*.html -text -diff linguist-generated
+3d/*.txt -text whitespace=cr-at-eol
 *.svg -text whitespace=cr-at-eol
 *.step -text -diff linguist-generated
 *.dxf -text whitespace=cr-at-eol linguist-generated
